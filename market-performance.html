@@ -5,6 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Market Performance — Gluch Real Estate</title>
 <link rel="stylesheet" href="css/styles.css">
+<style>
+.chart-sub{font-size:13px;color:var(--color-text-secondary);margin:0 0 18px;}
+.price-chart{position:relative;margin:0;}
+.price-chart-plot svg{display:block;width:100%;height:auto;overflow:visible;}
+.price-chart .axis text{font-size:12px;fill:var(--color-text-secondary);font-family:var(--font-family);}
+.price-chart .grid line{stroke:var(--color-border);stroke-width:1;}
+.price-chart .end-label{font-size:13px;font-weight:700;fill:var(--color-text);}
+.price-chart .end-label-sub{font-size:11px;fill:var(--color-text-secondary);}
+.price-chart-tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--color-border-strong);padding:8px 10px;font-size:12px;line-height:1.5;color:var(--color-text);box-shadow:0 2px 8px rgba(0,0,0,.08);white-space:nowrap;transform:translate(-50%,-100%);}
+.price-chart-tip strong{display:block;font-size:13px;}
+.price-chart-table{margin-top:16px;font-size:13px;}
+.price-chart-table summary{cursor:pointer;color:var(--color-text-secondary);}
+.price-chart-table table{border-collapse:collapse;margin-top:10px;min-width:320px;}
+.price-chart-table th,.price-chart-table td{text-align:right;padding:5px 14px;border-bottom:1px solid var(--color-border);}
+.price-chart-table th:first-child,.price-chart-table td:first-child{text-align:left;}
+.chart-source{font-size:11px;color:var(--color-text-muted);margin-top:14px;max-width:760px;line-height:1.5;}
+</style>
 </head>
 <body>
 
@@ -60,8 +77,20 @@
   <!-- PRICE GROWTH CHART -->
   <section class="section">
     <div class="container">
-      <h2 class="section-heading" style="margin-bottom:20px;">Residential price index, 10-year trend</h2>
-      <div class="placeholder" style="min-height:340px;">[Chart: national &amp; regional price index over 10 years, with source citation]</div>
+      <h2 class="section-heading" style="margin-bottom:6px;">Residential price index, 10-year trend</h2>
+      <p class="chart-sub">Israel Dwellings Price Index (CBS, quality-adjusted), end of 2015 = 100</p>
+      <figure class="price-chart" id="priceChart" aria-label="Line chart: Israel dwellings price index rose from 100 at the end of 2015 to about 158 at the end of 2025">
+        <div class="price-chart-plot"></div>
+        <div class="price-chart-tip" role="status" aria-live="polite" hidden></div>
+      </figure>
+      <details class="price-chart-table">
+        <summary>View the data as a table</summary>
+        <table>
+          <thead><tr><th>Year</th><th>Annual change</th><th>Index (2015 = 100)</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </details>
+      <p class="chart-source">Source: Central Bureau of Statistics, Dwellings Price Index (nominal, rate of change during each year), as reported in the Bank of Israel Annual Reports. Past performance does not guarantee future results.</p>
     </div>
   </section>
 
@@ -134,6 +163,118 @@
   </div>
 </footer>
 
+
+<script>
+/* Price index chart. Annual nominal % change in the CBS Dwellings Price Index
+   (rate of change during the year). Index is chained from end-2015 = 100. */
+(function () {
+  var changes = [
+    [2016, 5.7], [2017, 1.4], [2018, -0.8], [2019, 4.2], [2020, 4.0],
+    [2021, 13.1], [2022, 14.7], [2023, -0.6], [2024, 7.3], [2025, -0.9]
+  ];
+  var data = [{ year: 2015, idx: 100, chg: null }];
+  changes.forEach(function (c) {
+    data.push({ year: c[0], idx: data[data.length - 1].idx * (1 + c[1] / 100), chg: c[1] });
+  });
+
+  var fig = document.getElementById('priceChart');
+  if (!fig) return;
+  var plot = fig.querySelector('.price-chart-plot');
+  var tip = fig.querySelector('.price-chart-tip');
+  var NS = 'http://www.w3.org/2000/svg';
+  var INK = '#1a1a1a';
+
+  // Table view
+  var tbody = document.querySelector('.price-chart-table tbody');
+  data.forEach(function (d) {
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + d.year + '</td><td>' +
+      (d.chg === null ? '&mdash;' : (d.chg > 0 ? '+' : '') + d.chg.toFixed(1) + '%') +
+      '</td><td>' + d.idx.toFixed(1) + '</td>';
+    tbody.appendChild(tr);
+  });
+
+  function el(name, attrs, parent) {
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+
+  function draw() {
+    plot.innerHTML = '';
+    var W = Math.max(plot.clientWidth, 300);
+    var narrow = W < 560;
+    var H = narrow ? 260 : 340;
+    var m = { t: 16, r: narrow ? 64 : 84, b: 30, l: 40 };
+    var iw = W - m.l - m.r, ih = H - m.t - m.b;
+    var yMin = 90, yMax = 170;
+    var x = function (i) { return m.l + (i / (data.length - 1)) * iw; };
+    var y = function (v) { return m.t + (1 - (v - yMin) / (yMax - yMin)) * ih; };
+
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, role: 'img' }, plot);
+    var grid = el('g', { 'class': 'grid' }, svg);
+    var axis = el('g', { 'class': 'axis' }, svg);
+    for (var v = 100; v <= yMax; v += 20) {
+      el('line', { x1: m.l, x2: m.l + iw, y1: y(v), y2: y(v) }, grid);
+      el('text', { x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, axis).textContent = v;
+    }
+    data.forEach(function (d, i) {
+      if (narrow && i % 2 === 1) return;
+      el('text', { x: x(i), y: H - 8, 'text-anchor': 'middle' }, axis).textContent = d.year;
+    });
+
+    var pts = data.map(function (d, i) { return [x(i), y(d.idx)]; });
+    var line = 'M' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join('L');
+    el('path', { d: line + 'L' + pts[pts.length - 1][0] + ',' + y(yMin) + 'L' + pts[0][0] + ',' + y(yMin) + 'Z',
+      fill: INK, 'fill-opacity': 0.06 }, svg);
+    el('path', { d: line, fill: 'none', stroke: INK, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+
+    // End label
+    var last = data[data.length - 1], lp = pts[pts.length - 1];
+    el('circle', { cx: lp[0], cy: lp[1], r: 4.5, fill: INK, stroke: '#fff', 'stroke-width': 2 }, svg);
+    var gain = Math.round(last.idx - 100);
+    el('text', { x: lp[0] + 10, y: lp[1] - 2, 'class': 'end-label' }, svg).textContent = '+' + gain + '%';
+    el('text', { x: lp[0] + 10, y: lp[1] + 13, 'class': 'end-label-sub' }, svg).textContent = 'since 2015';
+
+    // Hover layer: crosshair + tooltip
+    var cross = el('line', { y1: m.t, y2: m.t + ih, stroke: '#cfc5b2', 'stroke-width': 1, visibility: 'hidden' }, svg);
+    var dot = el('circle', { r: 5, fill: INK, stroke: '#fff', 'stroke-width': 2, visibility: 'hidden' }, svg);
+    var hit = el('rect', { x: m.l - 10, y: m.t, width: iw + 20, height: ih, fill: 'transparent' }, svg);
+
+    function show(evt) {
+      var rect = svg.getBoundingClientRect();
+      var px = (evt.touches ? evt.touches[0].clientX : evt.clientX) - rect.left;
+      var i = Math.round(((px * W / rect.width) - m.l) / iw * (data.length - 1));
+      i = Math.max(0, Math.min(data.length - 1, i));
+      var d = data[i], p = pts[i];
+      cross.setAttribute('x1', p[0]); cross.setAttribute('x2', p[0]);
+      cross.setAttribute('visibility', 'visible');
+      dot.setAttribute('cx', p[0]); dot.setAttribute('cy', p[1]);
+      dot.setAttribute('visibility', 'visible');
+      tip.innerHTML = '<strong>' + d.year + '</strong>Index: ' + d.idx.toFixed(1) +
+        (d.chg === null ? '<br>Base year' : '<br>Change in year: ' + (d.chg > 0 ? '+' : '') + d.chg.toFixed(1) + '%');
+      tip.hidden = false;
+      tip.style.left = (p[0] * rect.width / W) + 'px';
+      tip.style.top = (p[1] * rect.height / H - 12) + 'px';
+    }
+    function hide() {
+      cross.setAttribute('visibility', 'hidden');
+      dot.setAttribute('visibility', 'hidden');
+      tip.hidden = true;
+    }
+    hit.addEventListener('mousemove', show);
+    hit.addEventListener('touchstart', show, { passive: true });
+    hit.addEventListener('touchmove', show, { passive: true });
+    hit.addEventListener('mouseleave', hide);
+    hit.addEventListener('touchend', hide);
+  }
+
+  draw();
+  var t;
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(draw, 150); });
+})();
+</script>
 
 <script>
 (function () {
