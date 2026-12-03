@@ -20,6 +20,14 @@
 .price-chart-table table{border-collapse:collapse;margin-top:10px;min-width:320px;}
 .price-chart-table th,.price-chart-table td{text-align:right;padding:5px 14px;border-bottom:1px solid var(--color-border);}
 .price-chart-table th:first-child,.price-chart-table td:first-child{text-align:left;}
+.region-grid{gap:20px;align-items:stretch;}
+.region-card{padding:26px 28px;}
+.region-head{display:flex;flex-direction:column;gap:4px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--color-border);}
+.region-head h3{font-size:20px;margin:0;}
+.region-tag{font-size:12px;color:var(--color-text-secondary);letter-spacing:.02em;}
+.region-card p{font-size:13.5px;line-height:1.65;color:var(--color-text);margin:0 0 12px;}
+.region-card p:last-child{margin-bottom:0;}
+.region-card a{font-weight:600;white-space:nowrap;}
 .chart-source{font-size:11px;color:var(--color-text-muted);margin-top:14px;max-width:760px;line-height:1.5;}
 </style>
 </head>
@@ -97,29 +105,56 @@
   <!-- REGIONAL BREAKDOWN -->
   <section class="section section-alt">
     <div class="container">
-      <h2 class="section-heading" style="margin-bottom:24px;">Performance by region</h2>
-      <div class="grid grid-4">
-        <div class="plan-card">
-          <div style="font-weight:700;font-size:15px;">Ra'anana</div>
-          <div style="font-size:16px;font-weight:700;">Top-Performing</div>
-          <div style="font-size:12px;color:var(--color-text-secondary);">5-year price trend &mdash; figures on request</div>
-        </div>
-        <div class="plan-card">
-          <div style="font-weight:700;font-size:15px;">Tel Aviv</div>
-          <div style="font-size:16px;font-weight:700;">Top-Performing</div>
-          <div style="font-size:12px;color:var(--color-text-secondary);">5-year price trend &mdash; figures on request</div>
-        </div>
-        <div class="plan-card">
-          <div style="font-weight:700;font-size:15px;">Jerusalem</div>
-          <div style="font-size:16px;font-weight:700;">Top-Performing</div>
-          <div style="font-size:12px;color:var(--color-text-secondary);">5-year price trend &mdash; figures on request</div>
-        </div>
-        <div class="plan-card">
-          <div style="font-weight:700;font-size:15px;">Coastal Israel</div>
-          <div style="font-size:16px;font-weight:700;">Emerging</div>
-          <div style="font-size:12px;color:var(--color-text-secondary);">5-year price trend &mdash; figures on request</div>
-        </div>
+      <h2 class="section-heading" style="margin-bottom:6px;">Performance by region</h2>
+      <p class="chart-sub" style="max-width:760px;">Where each market stands today, where it is heading, and the municipal and government plans that shape its long-term potential. Updated December 2026.</p>
+      <div class="grid grid-2 region-grid">
+
+        <article class="plan-card region-card">
+          <div class="region-head">
+            <h3>Ra'anana</h3>
+            <span class="region-tag">Central District &middot; metro-led renewal</span>
+          </div>
+          <p><strong>Today.</strong> Ra'anana sits in the Central District, which has carried much of the national price correction. CBS figures show the district down about 4% in 2025 and roughly 2% lower year-on-year as of August&ndash;September 2026. Activity in the city has thinned: local estimates put 2025 sales at around 790 transactions, against roughly 1,140 in 2024. New apartments are trading at about &#8362;32,000&ndash;40,000 per net square metre, depending on size. For buyers this is a market with room to negotiate, which has not been the norm in Ra'anana for most of the past decade.</p>
+          <p><strong>Outlook.</strong> The Bank of Israel has cut its key rate four times since November 2025, to 3.5%, and lower mortgage costs typically reach the market with a lag. We expect a period of stabilisation before prices resume their long-term upward path. Demand fundamentals remain intact: Ra'anana's schools, green neighbourhoods, large English-speaking community and easy access to Tel Aviv along Route 4 keep it among the most sought-after addresses in the Sharon.</p>
+          <p><strong>Municipal &amp; government plans.</strong> The most important long-term driver is the M1 metro line, with a planned station at Ahuza and Ben Gurion Streets and a direct line to Tel Aviv via Herzliya and Glilot. Around that station, a comprehensive renewal plan for the Ahuza corridor would grow the area from about 3,180 homes to nearly 8,400, in buildings of 8&ndash;16 floors, together with about 45,000 sq m of offices and 40,000 sq m of retail. The plan is targeted for approval by the end of 2027; the metro's target opening is 2037, and it may slip.</p>
+          <p>Beyond Ahuza, construction is moving into the new HaMe'a neighbourhood in the south of the city near Road 531 and a strip in the north-east along Road 4. The municipality is also advancing Plan Ra/2020 in the west, from the park to the train station, and Plan Ra/2030 in the north-west, where the Israel Land Authority has begun marketing plots. In a sign of institutional confidence, the Izaki Group is buying a 60-dunam site in western Ra'anana for NIS 250 million. The approved plan for that site allows about 600 homes, 45,000 sq m of commercial and office space and some 400 assisted-living units. <a href="raanana.html">View our Ra'anana developments &rarr;</a></p>
+        </article>
+
+        <article class="plan-card region-card">
+          <div class="region-head">
+            <h3>Tel Aviv</h3>
+            <span class="region-tag">Tel Aviv District &middot; correction from peak</span>
+          </div>
+          <p><strong>Today.</strong> Tel Aviv remains Israel's most expensive market, with an average dwelling price of about &#8362;4.55 million in the second quarter of 2026. After a decade of strong gains, the city is in a measured correction. The Tel Aviv District index fell about 3% in 2025 and was around 2% lower year-on-year in the latest CBS release. By mid-2026, Globes estimated prices about 6% below their peak, and the luxury segment has slowed, with some new projects in Sde Dov cutting prices per square metre.</p>
+          <p><strong>Outlook.</strong> The correction should be seen in proportion. Even after recent declines, the average Tel Aviv home was still about 18% above its end-2020 level by Madlan's figures. Rental demand is deep, land is scarce, and falling interest rates are improving affordability. For long-term buyers, today's softer pricing and more flexible developer terms are a rare entry point into a market that has historically recovered strongly after each slowdown.</p>
+          <p><strong>Municipal &amp; government plans.</strong> Transport is reshaping the metropolis. The Red Line light rail, which opened in August 2023, links Petah Tikva, Ramat Gan, Tel Aviv, Jaffa and Bat Yam. A study commissioned by NTA found that homes along the route have outperformed the wider market, and Jaffa in particular has seen demand rise since the line opened. The Green and Purple lines are expected later this decade, followed by the three-line metro (M1, M2 and M3), whose main phases extend beyond 2030.</p>
+          <p>On the city's northern waterfront, the former Sde Dov airport is being turned into a new seaside district, one of the largest land reserves left in central Tel Aviv, with industry estimates of more than 16,000 homes planned. Urban renewal across the south of the city and around light-rail stations adds a further pipeline of modern housing in established neighbourhoods. <a href="telaviv.html">View our Tel Aviv-area developments &rarr;</a></p>
+        </article>
+
+        <article class="plan-card region-card">
+          <div class="region-head">
+            <h3>Jerusalem</h3>
+            <span class="region-tag">Jerusalem District &middot; most resilient market</span>
+          </div>
+          <p><strong>Today.</strong> Jerusalem has been the most resilient major market through the current cycle. In the twelve months to September&ndash;October 2025, prices in the Jerusalem District rose 8.9%, while Tel Aviv and the Central District declined. In the latest CBS reading the city was essentially flat year-on-year, against falls of about 2% in Tel Aviv and the Central District. Steady demand from local families, observant communities and buyers from abroad supports prices. A stronger shekel has recently made purchases more expensive for buyers paying in dollars or euros.</p>
+          <p><strong>Outlook.</strong> Jerusalem's supply is structurally limited: the city is ringed by protected green belts and must build upward rather than outward. Combined with sustained demand, this has historically kept prices firm through national downturns. We expect the strongest performance in older buildings with realistic renewal plans and in homes close to the expanding light-rail network.</p>
+          <p><strong>Municipal &amp; government plans.</strong> Jerusalem is building one of Israel's most extensive rail networks, with about 75 km of light-rail track planned. The Red Line carries more than 200,000 riders a day and was extended to Hadassah Ein Kerem in March 2025. The Green Line, from Gilo to French Hill via the Givat Ram campus, is in advanced construction. Work has started on the Blue Line, which is expected to serve around 250,000 passengers a day, with completion targeted for about 2030. Local appraisers cite studies showing that homes near rail stations gain 5%&ndash;17% more than the wider market.</p>
+          <p>Jerusalem also holds about one-third of Israel's entire urban-renewal pipeline, with potential for roughly 50,000 new homes, and some 15,240 renewal units were approved in a single recent year. Katamon is undergoing a large-scale renewal. Talpiot is being remade under a municipal master plan as the city's new mixed-use &ldquo;midtown&rdquo;. The Jerusalem Gateway business district at the city entrance, with more than 20 towers, hotels and offices next to the light-rail and high-speed rail stations, is creating a major new employment hub. <a href="jerusalem.html">View our Jerusalem developments &rarr;</a></p>
+        </article>
+
+        <article class="plan-card region-card">
+          <div class="region-head">
+            <h3>Coastal Israel</h3>
+            <span class="region-tag">Netanya &amp; Ashdod &middot; emerging value</span>
+          </div>
+          <p><strong>Today.</strong> The coastal cities offer sea-view living at a fraction of Tel Aviv and Herzliya prices. In Netanya's new seafront neighbourhoods, buyers pay roughly one-third of the price per square metre of Tel Aviv and Herzliya, where it reaches about &#8362;200,000. Ashdod, Israel's main port city, remains one of the most affordable coastal markets in the centre-south. Netanya is in the Central District, where prices have been easing. Ashdod is in the Southern District, which was about 1.6% lower year-on-year in the latest CBS data.</p>
+          <p><strong>Outlook.</strong> As prices in Tel Aviv and the inner Sharon have risen, demand has steadily moved along the coast. We see the value gap, large new-build supply and strong communities of English- and French-speaking buyers continuing to support these markets. In both cities, long-term upside is concentrated in new master-planned neighbourhoods and in older districts designated for renewal.</p>
+          <p><strong>Netanya plans.</strong> Netanya's master plan aims to grow the city from about 67,000 homes to 110,000 by 2035. Approved frameworks include about 6,300 homes and 350,000 sq m of commercial and employment space around a new municipal park south of the city centre. The new Havatzelet neighbourhood in the north is approved for 2,800 homes, and the Tzamarot neighbourhood in the east for 3,100 homes. An Israel Land Authority plan south of Kiryat HaSharon adds around 1,650 homes beside a new metropolitan park. Renewal plans for older districts such as Kiryat Nordau provide for about 4,000 additional homes.</p>
+          <p><strong>Ashdod plans.</strong> Institutional investors have identified Ashdod as a strategic growth market, and one of the largest land deals in the city, in the Kiryat Eitanim area, could expand to as many as 10,000 homes. The city is about 30 minutes from Tel Aviv by train, and further rail improvements are planned. Its older northern neighbourhoods are prime candidates for renewal. <a href="coastal.html">View our coastal developments &rarr;</a></p>
+        </article>
+
       </div>
+      <p class="chart-source">Sources: Central Bureau of Statistics home price indices (latest release covering August&ndash;September 2026); Bank of Israel; Globes; The Times of Israel; The Jerusalem Post; Ynet; Calcalist; Netanya Municipality. Plans and timelines are subject to statutory approval and may change. This overview is general market information, not investment advice, and past performance does not guarantee future results.</p>
     </div>
   </section>
 
