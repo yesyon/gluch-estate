@@ -40,13 +40,20 @@
   <!-- FORM + INFO -->
   <section class="section section-alt">
     <div class="container" style="display:flex;gap:56px;flex-wrap:wrap;">
-      <form style="flex:1.4;min-width:320px;display:flex;flex-direction:column;gap:16px;">
+      <form id="contactForm" action="https://formsubmit.co/ericgluch@gmail.com" method="POST" style="flex:1.4;min-width:320px;display:flex;flex-direction:column;gap:16px;">
+        <input type="hidden" name="_subject" id="formSubject" value="New website enquiry – Gluch Real Estate">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" id="formNext" value="https://www.gluchrealestate.com/contact.html?sent=1">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="hidden" name="development" id="formDevelopment" value="">
+        <div id="formSent" role="status" style="display:none;padding:14px 16px;background:#eef6ee;border:1px solid #b9dcb9;border-radius:4px;font-size:14px;">Thank you &mdash; your message has been sent. We&rsquo;ll be in touch shortly.</div>
         <div class="form-grid">
           <label>Full name
-            <input type="text" name="name">
+            <input type="text" name="name" required>
           </label>
           <label>Email
-            <input type="email" name="email">
+            <input type="email" name="email" required>
           </label>
         </div>
         <div class="form-grid">
@@ -58,7 +65,7 @@
           </label>
         </div>
         <label>I'm interested in
-          <select name="interest">
+          <select name="interest" id="formInterest">
             <option>New Developments</option>
             <option>Foreign Buyer Financing</option>
             <option>Property Management</option>
@@ -67,7 +74,7 @@
           </select>
         </label>
         <label>Message
-          <textarea name="message" rows="4"></textarea>
+          <textarea name="message" id="formMessage" rows="4"></textarea>
         </label>
         <button type="submit" class="btn btn-primary" style="align-self:flex-start;border:none;">Send Message</button>
       </form>
@@ -144,6 +151,25 @@
       toggle.setAttribute('aria-expanded', 'false');
     });
   });
+})();
+</script>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var next = document.getElementById('formNext');
+  if (next) next.value = window.location.origin + window.location.pathname + '?sent=1';
+  if (params.get('sent') === '1') {
+    var ok = document.getElementById('formSent');
+    if (ok) { ok.style.display = 'block'; ok.scrollIntoView({block: 'center'}); }
+  }
+  var dev = params.get('development');
+  if (dev) {
+    document.getElementById('formDevelopment').value = dev;
+    document.getElementById('formSubject').value = 'Website enquiry: ' + dev + ' – Gluch Real Estate';
+    document.getElementById('formInterest').value = 'New Developments';
+    var msg = document.getElementById('formMessage');
+    if (!msg.value) msg.value = "I'd like more information about " + dev + '.';
+  }
 })();
 </script>
 </body>
