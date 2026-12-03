@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gluch Real Estate — New Developments Across Israel</title>
 <link rel="stylesheet" href="css/styles.css?v=2">
+<style>
+.mini-chart-title{font-size:14px;font-weight:700;color:var(--color-text);}
+.mini-chart-sub{font-size:12px;color:var(--color-text-secondary);margin:2px 0 10px;}
+.mini-chart{position:relative;margin:0;}
+.mini-chart-plot svg{display:block;width:100%;height:auto;overflow:visible;}
+.mini-chart .axis text{font-size:11px;fill:var(--color-text-secondary);font-family:var(--font-family);}
+.mini-chart .grid line{stroke:var(--color-border);stroke-width:1;}
+.mini-chart .end-label{font-size:13px;font-weight:700;fill:var(--color-text);}
+.mini-chart .end-label-sub{font-size:10.5px;fill:var(--color-text-secondary);}
+.mini-chart-tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--color-border-strong);padding:6px 9px;font-size:12px;line-height:1.45;color:var(--color-text);box-shadow:0 2px 8px rgba(0,0,0,.08);white-space:nowrap;transform:translate(-50%,-100%);}
+.mini-chart-tip strong{display:block;}
+.mini-chart-source{font-size:10.5px;color:var(--color-text-muted);margin-top:8px;}
+</style>
 </head>
 <body>
 
@@ -170,7 +183,15 @@
         <p style="font-size:15px;color:#444;margin-bottom:16px;">Explore historical price trends, regional performance and the economic fundamentals driving continued appreciation in Israeli residential property.</p>
         <a href="market-performance.html" style="font-size:14px;font-weight:600;text-decoration:none;">See the full market report &rarr;</a>
       </div>
-      <div class="placeholder" style="min-height:220px;">[Chart: Israeli residential price index, 10-year trend]</div>
+      <div>
+        <div class="mini-chart-title">Israel residential price index, 2015&ndash;2025</div>
+        <div class="mini-chart-sub">CBS Dwellings Price Index, end of 2015 = 100</div>
+        <figure class="mini-chart" id="miniPriceChart" aria-label="Line chart: Israel dwellings price index rose from 100 at the end of 2015 to about 158 at the end of 2025, up 58%">
+          <div class="mini-chart-plot"></div>
+          <div class="mini-chart-tip" role="status" aria-live="polite" hidden></div>
+        </figure>
+        <div class="mini-chart-source">Source: Central Bureau of Statistics via Bank of Israel. Past performance does not guarantee future results.</div>
+      </div>
     </div>
   </section>
 
@@ -212,6 +233,63 @@
   </div>
 </footer>
 
+
+<script>
+/* Compact price index chart (same data as market-performance.html). */
+(function () {
+  var changes = [[2016,5.7],[2017,1.4],[2018,-0.8],[2019,4.2],[2020,4.0],[2021,13.1],[2022,14.7],[2023,-0.6],[2024,7.3],[2025,-0.9]];
+  var data = [{ year: 2015, idx: 100, chg: null }];
+  changes.forEach(function (c) { data.push({ year: c[0], idx: data[data.length-1].idx * (1 + c[1]/100), chg: c[1] }); });
+  var fig = document.getElementById('miniPriceChart');
+  if (!fig) return;
+  var plot = fig.querySelector('.mini-chart-plot'), tip = fig.querySelector('.mini-chart-tip');
+  var NS = 'http://www.w3.org/2000/svg', INK = '#1a1a1a';
+  function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+  function draw() {
+    plot.innerHTML = '';
+    var W = Math.max(plot.clientWidth, 260), H = 200;
+    var m = { t: 10, r: 62, b: 24, l: 32 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+    var yMin = 90, yMax = 170;
+    var x = function (i) { return m.l + i / (data.length - 1) * iw; };
+    var y = function (v) { return m.t + (1 - (v - yMin) / (yMax - yMin)) * ih; };
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, role: 'img' }, plot);
+    var g = el('g', { 'class': 'grid' }, svg), ax = el('g', { 'class': 'axis' }, svg);
+    [100, 130, 160].forEach(function (v) {
+      el('line', { x1: m.l, x2: m.l + iw, y1: y(v), y2: y(v) }, g);
+      el('text', { x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end' }, ax).textContent = v;
+    });
+    [0, 5, 10].forEach(function (i) { el('text', { x: x(i), y: H - 6, 'text-anchor': 'middle' }, ax).textContent = data[i].year; });
+    var pts = data.map(function (d, i) { return [x(i), y(d.idx)]; });
+    var line = 'M' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join('L');
+    el('path', { d: line + 'L' + pts[10][0] + ',' + y(yMin) + 'L' + pts[0][0] + ',' + y(yMin) + 'Z', fill: INK, 'fill-opacity': 0.06 }, svg);
+    el('path', { d: line, fill: 'none', stroke: INK, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+    var lp = pts[10];
+    el('circle', { cx: lp[0], cy: lp[1], r: 4.5, fill: INK, stroke: '#fff', 'stroke-width': 2 }, svg);
+    el('text', { x: lp[0] + 9, y: lp[1] - 1, 'class': 'end-label' }, svg).textContent = '+' + Math.round(data[10].idx - 100) + '%';
+    el('text', { x: lp[0] + 9, y: lp[1] + 12, 'class': 'end-label-sub' }, svg).textContent = 'since 2015';
+    var cross = el('line', { y1: m.t, y2: m.t + ih, stroke: '#cfc5b2', 'stroke-width': 1, visibility: 'hidden' }, svg);
+    var dot = el('circle', { r: 4.5, fill: INK, stroke: '#fff', 'stroke-width': 2, visibility: 'hidden' }, svg);
+    var hit = el('rect', { x: m.l - 8, y: m.t, width: iw + 16, height: ih, fill: 'transparent' }, svg);
+    function show(e) {
+      var r = svg.getBoundingClientRect(), px = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+      var i = Math.max(0, Math.min(10, Math.round(((px * W / r.width) - m.l) / iw * 10)));
+      var d = data[i], p = pts[i];
+      cross.setAttribute('x1', p[0]); cross.setAttribute('x2', p[0]); cross.setAttribute('visibility', 'visible');
+      dot.setAttribute('cx', p[0]); dot.setAttribute('cy', p[1]); dot.setAttribute('visibility', 'visible');
+      tip.innerHTML = '<strong>' + d.year + '</strong>Index ' + d.idx.toFixed(1) + (d.chg === null ? '' : ' &middot; ' + (d.chg > 0 ? '+' : '') + d.chg.toFixed(1) + '%');
+      tip.hidden = false;
+      tip.style.left = (p[0] * r.width / W) + 'px'; tip.style.top = (p[1] * r.height / H - 10) + 'px';
+    }
+    function hide() { cross.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); tip.hidden = true; }
+    hit.addEventListener('mousemove', show);
+    hit.addEventListener('touchstart', show, { passive: true });
+    hit.addEventListener('touchmove', show, { passive: true });
+    hit.addEventListener('mouseleave', hide); hit.addEventListener('touchend', hide);
+  }
+  draw();
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(draw, 150); });
+})();
+</script>
 
 <script>
 (function () {
