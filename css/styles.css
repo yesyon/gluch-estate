@@ -189,6 +189,31 @@ ul {
   padding: 10px 20px;
 }
 
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #25d366;
+  border-color: #25d366;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn-whatsapp:hover,
+.btn-whatsapp:focus-visible {
+  background: #1ebe5b;
+  border-color: #1ebe5b;
+}
+
+.btn-whatsapp .wa-icon {
+  flex-shrink: 0;
+}
+
+.btn-large {
+  padding: 18px 32px;
+  font-size: 16px;
+}
+
 .btn-group {
   display: flex;
   gap: 14px;
