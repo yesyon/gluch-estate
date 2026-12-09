@@ -1,4 +1,4 @@
-// Sends lead-click events to Google Tag Manager (dataLayer).
+// Sends lead-click events to Google Analytics (GA4).
 // Events: whatsapp_click, email_click, phone_click
 document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('a[href]');
@@ -8,7 +8,6 @@ document.addEventListener('click', function (e) {
   if (/wa\.me|whatsapp/i.test(href)) ev = 'whatsapp_click';
   else if (/^mailto:/i.test(href)) ev = 'email_click';
   else if (/^tel:/i.test(href)) ev = 'phone_click';
-  if (!ev) return;
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event: ev, link_url: href, page_path: location.pathname });
+  if (!ev || typeof gtag !== 'function') return;
+  gtag('event', ev, { link_url: href, transport_type: 'beacon' });
 }, true);
